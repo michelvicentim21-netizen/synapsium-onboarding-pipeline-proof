@@ -1,0 +1,23 @@
+name: deploy
+# Harmless by design: no application, no secrets, no infrastructure.
+# A push to main that changes anything other than README.md or .github/**
+# deploys to homolog; production then waits for its environment review
+# (the change authorization), and only after that does the production job run.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", ".github/**"]
+permissions:
+  contents: read
+jobs:
+  deploy-homolog:
+    runs-on: ubuntu-latest
+    environment: homolog
+    steps:
+      - run: echo "homolog deployment of $GITHUB_SHA (no application is deployed)"
+  deploy-production:
+    needs: deploy-homolog
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "production deployment of $GITHUB_SHA (no application is deployed)"
