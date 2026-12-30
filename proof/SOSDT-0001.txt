@@ -1,0 +1,2 @@
+Synapsium Onboarding — pipeline proof for SOSDT-0001.
+Harmless content: no application, no secrets.
