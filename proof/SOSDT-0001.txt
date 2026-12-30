@@ -1,2 +1,3 @@
 Synapsium Onboarding — pipeline proof for SOSDT-0001.
 Harmless content: no application, no secrets.
+GMUD homologation run for SOSDT-0001 (human approval required, 15 min wait).
